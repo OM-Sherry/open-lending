@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
+import PortalLink from '@/components/PortalLink'
 import { Link } from '@/i18n/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -9,6 +10,7 @@ import { Home, Car, Building2, Mail, MapPin, ChevronRight, ArrowRight, Menu, X }
 
 export default function HomePage() {
   const t = useTranslations('home')
+  const portal = useTranslations('portal')
   const [menuOpen, setMenuOpen] = useState(false)
     const [contactLoading, setContactLoading] = useState(false)
   const [contactSubmitted, setContactSubmitted] = useState(false)
@@ -126,14 +128,7 @@ input in the
   <div style={{ position: 'absolute', bottom: -80, left: -60, width: 300, height: 300, borderRadius: '50%', background: 'radial-gradient(circle, rgba(27,79,216,0.15) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
   <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gap: '4rem',
-        alignItems: 'center',
-      }}
-    >
+    <div className="home-hero-grid">
       {/* Left: Text */}
       <div style={{ maxWidth: 620 }}>
         <div className="hero-eyebrow">{t('hero.eyebrow')}</div>
@@ -168,6 +163,7 @@ input in the
     {t('hero.ctaPrimary')} <ArrowRight size={16} />
   </Link>
 
+  <PortalLink className="btn-outline-white hero-portal" />
   <Link href="/process" className="btn-outline-white">{t('hero.ctaSecondary')}</Link>
 </div>
 
@@ -211,7 +207,7 @@ input in the
 
       <div>
   <img
-    src="images\about\people.jpg"
+    src="/images/about/people.jpg"
     alt="Open Lending client family"
     style={{
       width: '100%',
@@ -457,7 +453,7 @@ input in the
       <h2 className="heading-1">{t('resources.heading')}</h2> 
     </div> 
 
-    <div className="grid-3"> 
+    <div className="grid-4 home-resources">
       {t.raw('resources.items').map((r: { title: string; desc: string }, index: number) => { 
         const meta = [ 
           { image: "/images/services/repayment.png", href: "/resources/repayment-calculator" }, 
@@ -496,6 +492,12 @@ input in the
           </div> 
         ) 
       })} 
+      <div className="card portal-card">
+        <img src="/images/services/rates.png" alt="" />
+        <h3 className="heading-3">{portal('title')}</h3>
+        <p className="body">{portal('description')}</p>
+        <PortalLink className="btn-primary" />
+      </div>
     </div> 
   </div> 
 </section>

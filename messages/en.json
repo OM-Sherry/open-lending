@@ -1,4 +1,9 @@
 {
+  "portal": {
+    "action": "Compare Home Loans",
+    "title": "Smart Loan Selector",
+    "description": "Answer a few questions to compare home loan options based on your deposit and borrowing needs."
+  },
   "nav": {
     "home": "Home",
     "services": "Services",
