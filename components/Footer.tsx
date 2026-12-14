@@ -1,5 +1,6 @@
 'use client'
 
+import PortalLink from '@/components/PortalLink'
 import { Link } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 
@@ -36,6 +37,7 @@ export default function Footer() {
             ].map(([l, h]) => (
               <Link key={h} href={h} className="footer-link">{l}</Link>
             ))}
+            <PortalLink className="footer-link" showArrow={false} />
           </div>
           <div>
             <div className="footer-heading">{t('moreHeading')}</div>

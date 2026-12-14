@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import PortalLink from '@/components/PortalLink'
 import { Link } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/Navbar'
@@ -61,6 +62,7 @@ export default function ContactPage() {
           <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '1.05rem', maxWidth: 520, lineHeight: 1.75 }}>
             {t('heroSubtitle')}
           </p>
+          <PortalLink className="btn-outline-white contact-portal" />
         </div>
       </section>
 

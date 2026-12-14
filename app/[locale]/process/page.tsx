@@ -1,5 +1,6 @@
 'use client'
 
+import PortalLink from '@/components/PortalLink'
 import { Link } from '@/i18n/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -97,11 +98,7 @@ export default function ProcessPage() {
             <Link href="/contact" className="btn-primary process-glow-button">
               {t('ctaPrimary')} <ArrowRight size={16} />
             </Link>
-            <Link
-              href="/contact"
-              className="btn-outline-white process-outline-glow">
-              {t('ctaSecondary')}
-            </Link>
+            <PortalLink className="btn-outline-white process-outline-glow" />
           </div>
 
           {/* Stats */}
