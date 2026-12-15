@@ -764,8 +764,6 @@ footer { background: #0D0D0D; color: rgba(255,255,255,0.6); }
 }
 .hero-btns { gap: 0.65rem; }
 .hero-btns > a { padding-inline: 1rem; justify-content: center; }
-.hero-portal { background: white; color: var(--navy); }
-.hero-portal:hover { background: var(--sky); }
 .contact-portal { margin-top: 1.5rem; }
 .home-resources .card { padding: 1.25rem; }
 .portal-card { display: flex; flex-direction: column; }

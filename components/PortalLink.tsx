@@ -1,8 +1,14 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
-export default function PortalLink({ className, showArrow = true }: { className: string; showArrow?: boolean }) {
+type PortalLinkProps = {
+  className: string
+  arrow?: 'right' | 'up-right' | 'none'
+}
+
+export default function PortalLink({ className, arrow = 'up-right' }: PortalLinkProps) {
   const t = useTranslations('portal')
+  const Arrow = arrow === 'right' ? ArrowRight : ArrowUpRight
   return (
     <a
       href="https://portal.openlendinggroup.com.au/"
@@ -11,7 +17,7 @@ export default function PortalLink({ className, showArrow = true }: { className:
       className={className}
     >
       {t('action')}
-      {showArrow && <ArrowUpRight size={16} aria-hidden="true" />}
+      {arrow !== 'none' && <Arrow size={16} aria-hidden="true" />}
     </a>
   )
 }

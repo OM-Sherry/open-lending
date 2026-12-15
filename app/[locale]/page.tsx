@@ -163,8 +163,7 @@ input in the
     {t('hero.ctaPrimary')} <ArrowRight size={16} />
   </Link>
 
-  <PortalLink className="btn-outline-white hero-portal" />
-  <Link href="/process" className="btn-outline-white">{t('hero.ctaSecondary')}</Link>
+  <PortalLink className="btn-primary" arrow="right" />
 </div>
 
       {/*  <div

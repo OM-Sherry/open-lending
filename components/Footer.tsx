@@ -37,7 +37,7 @@ export default function Footer() {
             ].map(([l, h]) => (
               <Link key={h} href={h} className="footer-link">{l}</Link>
             ))}
-            <PortalLink className="footer-link" showArrow={false} />
+            <PortalLink className="footer-link" arrow="none" />
           </div>
           <div>
             <div className="footer-heading">{t('moreHeading')}</div>
