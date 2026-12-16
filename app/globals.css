@@ -116,7 +116,7 @@ nav {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: clamp(1rem, 2vw, 2rem);
 }
 
 .nav-link {
@@ -179,6 +179,8 @@ nav {
 
 .mobile-menu {
   display: none;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
 
   position: fixed;
   top: 120px;
@@ -227,7 +229,7 @@ nav {
   margin-top: 1rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .nav-links {
     display: none;
   }
@@ -253,7 +255,8 @@ nav {
   }
 
   .mobile-menu {
-    top: 80px;
+    top: 60px;
+    max-height: calc(100dvh - 60px);
   }
 }
 /* Stripe accent */
@@ -741,6 +744,13 @@ nav {
 
 /* Footer */
 footer { background: #0D0D0D; color: rgba(255,255,255,0.6); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; }
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+}
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
 .footer-brand { color:#ffffff; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; }
 .footer-link { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; display: block; margin-bottom: 0.5rem; transition: color 0.15s; }
 .footer-link:hover { color: var(--silver-light); }
@@ -764,8 +774,6 @@ footer { background: #0D0D0D; color: rgba(255,255,255,0.6); }
 }
 .hero-btns { gap: 0.65rem; }
 .hero-btns > a { padding-inline: 1rem; justify-content: center; }
-.hero-portal { background: white; color: var(--navy); }
-.hero-portal:hover { background: var(--sky); }
 .contact-portal { margin-top: 1.5rem; }
 .home-resources .card { padding: 1.25rem; }
 .portal-card { display: flex; flex-direction: column; }
@@ -783,4 +791,26 @@ footer { background: #0D0D0D; color: rgba(255,255,255,0.6); }
 @media (max-width: 640px) {
   .home-resources { grid-template-columns: 1fr; }
   .hero-btns { flex-direction: column; }
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--border);
+}
+.language-switcher a {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.375rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.language-switcher a[aria-current] {
+  background: var(--sky);
+  color: var(--blue);
 }

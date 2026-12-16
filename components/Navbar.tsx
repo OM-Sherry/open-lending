@@ -51,6 +51,10 @@ export default function Navbar() {
               {t('resources')}
             </Link>
 
+            <Link href="/blog" className="nav-link">
+              {t('blog')}
+            </Link>
+
             <Link href="/about" className="nav-link">
               {t('about')}
             </Link>
@@ -103,6 +107,10 @@ export default function Navbar() {
 
           <Link href="/#resources" onClick={closeMenu}>
             {t('resources')}
+          </Link>
+
+          <Link href="/blog" onClick={closeMenu}>
+            {t('blog')}
           </Link>
 
           <Link href="/about" onClick={closeMenu}>

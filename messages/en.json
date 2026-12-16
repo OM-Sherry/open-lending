@@ -4,7 +4,13 @@
     "title": "Smart Loan Selector",
     "description": "Answer a few questions to compare home loan options based on your deposit and borrowing needs."
   },
+  "blog": {
+    "description": "Home loan news and practical guides for Australian borrowers.",
+    "readMore": "Read More",
+    "back": "All articles"
+  },
   "nav": {
+    "blog": "Blog",
     "home": "Home",
     "services": "Services",
     "process": "Our Process",

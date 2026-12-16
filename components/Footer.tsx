@@ -5,12 +5,13 @@ import { Link } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 
 export default function Footer() {
+  const nav = useTranslations('nav')
   const t = useTranslations('footer')
 
   return (
     <footer>
       <div className="container" style={{ padding: '4rem 2rem 0' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: '3rem', paddingBottom: '3rem' }}>
+        <div className="footer-grid">
           <div>
             <div className="footer-brand">{t('brand')}</div>
             <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '1.25rem', maxWidth: 280 }}>
@@ -37,13 +38,14 @@ export default function Footer() {
             ].map(([l, h]) => (
               <Link key={h} href={h} className="footer-link">{l}</Link>
             ))}
-            <PortalLink className="footer-link" showArrow={false} />
+            <PortalLink className="footer-link" arrow="none" />
           </div>
           <div>
             <div className="footer-heading">{t('moreHeading')}</div>
             {[
               [t('aboutUs'), '/about'],
               [t('contactUs'), '/contact'],
+              [nav('blog'), '/blog'],
               [t('faq'), '/faq'],
             ].map(([l, h]) => (
               <Link key={h} href={h} className="footer-link">{l}</Link>
